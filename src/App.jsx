@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./App.css";
 import StudentList from "./components/StudentList";
 import StudentForm from "./components/StudentForm";
 import StudentDetails from "./components/StudentDetails";
@@ -11,112 +12,89 @@ import {
 
 function App() {
   const [students, setStudents] = useState([]);
-  const [currentView, setCurrentView] = useState("list"); // 'list' | 'form' | 'details'
+  const [currentView, setCurrentView] = useState("list");
   const [selectedStudent, setSelectedStudent] = useState(null);
-  const [formMode, setFormMode] = useState("add"); // 'add' | 'edit'
+  const [formMode, setFormMode] = useState("add");
 
-  // 1. READ - Load Students
   const handleLoadStudents = async () => {
     try {
       const data = await getStudents();
       setStudents(data);
-    } catch (error) {
-      alert("Error loading students: " + error.message);
+    } catch (err) {
+      alert(err.message);
     }
   };
 
-  // 2. CREATE - Add Student Button
   const handleAddStudentClick = () => {
     setFormMode("add");
     setSelectedStudent(null);
     setCurrentView("form");
   };
 
-  // 3. UPDATE - Edit button
   const handleEditStudentClick = (student) => {
     setFormMode("edit");
     setSelectedStudent(student);
     setCurrentView("form");
   };
 
-  // 4. DELETE - Delete button
   const handleDeleteStudentClick = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this student?"
-    );
-
-    if (!confirmDelete) return;
-
-    try {
-      await deleteStudent(id);
-      alert("Student deleted successfully. Click 'Load Students' to refresh.");
-      // Not auto-refreshing to respect the requirement
-    } catch (error) {
-      alert("Error deleting student: " + error.message);
-    }
+    if (!window.confirm("Delete this student?")) return;
+    await deleteStudent(id);
+    alert("Student deleted! Reload list.");
   };
 
-  // 5. VIEW DETAILS
   const handleViewDetailsClick = (student) => {
     setSelectedStudent(student);
     setCurrentView("details");
   };
 
-  // FORM SUBMIT: Used for both Add + Edit
-  const handleFormSubmit = async (studentData) => {
-    try {
-      if (formMode === "add") {
-        await createStudent(studentData);
-        alert("Student added successfully. Click 'Load Students' to see it.");
-      } else if (formMode === "edit" && selectedStudent) {
-        await updateStudent(selectedStudent.id, studentData);
-        alert(
-          "Student updated successfully. Click 'Load Students' to refresh."
-        );
-      }
-
-      setCurrentView("list");
-    } catch (error) {
-      alert("Error saving student: " + error.message);
+  const handleFormSubmit = async (data) => {
+    if (formMode === "add") {
+      await createStudent(data);
+      alert("Student added!");
+    } else {
+      await updateStudent(selectedStudent.id, data);
+      alert("Student updated!");
     }
-  };
 
-  const handleCancelForm = () => {
-    setCurrentView("list");
-  };
-
-  const handleBackToList = () => {
     setCurrentView("list");
   };
 
   return (
-    <div style={{ padding: "1rem" }}>
-      <h1>Student Result App</h1>
-      <hr />
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="app-title">🎓 Student Result Management</h1>
+        <p className="app-subtitle">Academic Performance Tracker</p>
+      </header>
 
-      {currentView === "list" && (
-        <StudentList
-          students={students}
-          onLoadStudents={handleLoadStudents}
-          onAddStudent={handleAddStudentClick}
-          onEditStudent={handleEditStudentClick}
-          onDeleteStudent={handleDeleteStudentClick}
-          onViewDetails={handleViewDetailsClick}
-        />
-      )}
+      <div className="content-card">
+        {currentView === "list" && (
+          <StudentList
+            students={students}
+            onLoadStudents={handleLoadStudents}
+            onAddStudent={handleAddStudentClick}
+            onEditStudent={handleEditStudentClick}
+            onDeleteStudent={handleDeleteStudentClick}
+            onViewDetails={handleViewDetailsClick}
+          />
+        )}
 
-      {currentView === "form" && (
-        <StudentForm
-          mode={formMode}
-          initialData={selectedStudent}
-          onSubmit={handleFormSubmit}
-          onCancel={handleCancelForm}
-        />
-      )}
+        {currentView === "form" && (
+          <StudentForm
+            mode={formMode}
+            initialData={selectedStudent}
+            onSubmit={handleFormSubmit}
+            onCancel={() => setCurrentView("list")}
+          />
+        )}
 
-      {currentView === "details" && (
-        <StudentDetails student={selectedStudent} onBack={handleBackToList} />
-      )}
+        {currentView === "details" && (
+          <StudentDetails
+            student={selectedStudent}
+            onBack={() => setCurrentView("list")}
+          />
+        )}
+      </div>
     </div>
   );
 }

@@ -4,22 +4,71 @@
       "id": 1,
       "name": "Aayush Rawat",
       "section": "A",
+      "marks": 95,
+      "grade": "A+"
+    },
+    {
+      "id": 2,
+      "name": "Sarah Johnson",
+      "section": "A",
+      "marks": 88,
+      "grade": "A"
+    },
+    {
+      "id": 3,
+      "name": "Michael Chen",
+      "section": "B",
       "marks": 92,
       "grade": "A"
     },
     {
-      "id": 2,
-      "name": "John Doe",
-      "section": "B",
+      "id": 4,
+      "name": "Emma Williams",
+      "section": "A",
       "marks": 78,
       "grade": "B"
     },
     {
-      "id": "0e8d",
-      "name": "Aman",
-      "section": "D",
-      "marks": 90,
+      "id": 5,
+      "name": "David Martinez",
+      "section": "C",
+      "marks": 85,
+      "grade": "B+"
+    },
+    {
+      "id": 6,
+      "name": "Priya Sharma",
+      "section": "B",
+      "marks": 96,
       "grade": "A+"
+    },
+    {
+      "id": 7,
+      "name": "James Wilson",
+      "section": "C",
+      "marks": 72,
+      "grade": "B"
+    },
+    {
+      "id": 8,
+      "name": "Lisa Anderson",
+      "section": "A",
+      "marks": 89,
+      "grade": "A"
+    },
+    {
+      "id": 9,
+      "name": "Robert Taylor",
+      "section": "B",
+      "marks": 65,
+      "grade": "C"
+    },
+    {
+      "id": 10,
+      "name": "Sophia Patel",
+      "section": "C",
+      "marks": 91,
+      "grade": "A"
     }
   ]
 }

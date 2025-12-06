@@ -13,66 +13,79 @@ function StudentList({
     a.name.localeCompare(b.name)
   );
 
+  const getGradeClass = (grade) => {
+    const g = grade?.toUpperCase();
+    if (g === 'A' || g === 'A+') return 'grade-a';
+    if (g === 'B' || g === 'B+') return 'grade-b';
+    if (g === 'C' || g === 'C+') return 'grade-c';
+    if (g === 'D' || g === 'D+') return 'grade-d';
+    return 'grade-f';
+  };
+
   return (
     <div>
-      <h2>Student List (Alphabetical Order)</h2>
-
-      <div style={{ marginBottom: "1rem" }}>
-        <button onClick={onLoadStudents}>Load Students</button>
-        <button onClick={onAddStudent} style={{ marginLeft: "0.5rem" }}>
-          Add Student
-        </button>
+      <div className="list-header">
+        <h2 className="list-title">📚 Student Directory</h2>
+        <div className="list-actions">
+          <button className="btn btn-primary" onClick={onLoadStudents}>
+            🔄 Load Students
+          </button>
+          <button className="btn btn-success" onClick={onAddStudent}>
+            ➕ Add New Student
+          </button>
+        </div>
       </div>
 
       {sortedStudents.length === 0 ? (
-        <p>No students loaded. Click "Load Students".</p>
+        <div className="empty-state">
+          <div className="empty-state-icon">📋</div>
+          <p className="empty-state-text">No students found</p>
+          <p className="empty-state-subtext">Click "Load Students" to fetch data or "Add New Student" to create one</p>
+        </div>
       ) : (
-        <table
-          border="1"
-          cellPadding="8"
-          cellSpacing="0"
-          style={{ borderCollapse: "collapse", width: "100%" }}
-        >
-          <thead>
-            <tr>
-              <th>Sr No</th> {/* ✅ SERIAL NUMBER */}
-              <th>Name</th>
-              <th>Section</th>
-              <th>Marks</th>
-              <th>Grade</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {sortedStudents.map((stu, index) => (
-              <tr key={stu.id}>
-                <td>{index + 1}</td> {/* ✅ SERIAL DISPLAY */}
-                <td>{stu.name}</td>
-                <td>{stu.section}</td>
-                <td>{stu.marks}</td>
-                <td>{stu.grade}</td>
-                <td>
-                  <button onClick={() => onViewDetails(stu)}>View</button>
-
-                  <button
-                    onClick={() => onEditStudent(stu)}
-                    style={{ marginLeft: "0.5rem" }}
-                  >
-                    Edit
-                  </button>
-
-                  <button
-                    onClick={() => onDeleteStudent(stu.id)}
-                    style={{ marginLeft: "0.5rem" }}
-                  >
-                    Delete
-                  </button>
-                </td>
+        <div className="table-container">
+          <table className="student-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Section</th>
+                <th>Marks Obtained</th>
+                <th>Grade</th>
+                <th>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {sortedStudents.map((stu, index) => (
+                <tr key={stu.id}>
+                  <td><strong>{index + 1}</strong></td>
+                  <td><strong>{stu.name}</strong></td>
+                  <td>{stu.section}</td>
+                  <td><strong>{stu.marks}</strong> / 100</td>
+                  <td>
+                    <span className={`grade-badge ${getGradeClass(stu.grade)}`}>
+                      {stu.grade}
+                    </span>
+                  </td>
+                  <td>
+                    <div className="action-buttons">
+                      <button className="btn btn-primary btn-sm" onClick={() => onViewDetails(stu)}>
+                        👁️ View
+                      </button>
+                      <button className="btn btn-warning btn-sm" onClick={() => onEditStudent(stu)}>
+                        ✏️ Edit
+                      </button>
+                      <button className="btn btn-danger btn-sm" onClick={() => onDeleteStudent(stu.id)}>
+                        🗑️ Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
